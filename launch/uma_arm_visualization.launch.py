@@ -12,7 +12,9 @@ def generate_launch_description():
 
     # Use xacro to process the file
     xacro_file = os.path.join(get_package_share_directory(pkg_name), file_subpath)
-    robot_description_raw = xacro.process_file(xacro_file).toxml()
+    robot_description_raw = xacro.process_file(
+        xacro_file, mappings={'use_gazebo': 'false'}
+    ).toxml()
 
     # Configure the robot_state_publisher node
     node_robot_state_publisher = Node(

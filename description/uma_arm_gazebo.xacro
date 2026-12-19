@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<robot xmlns:xacro="http://wwww.ros.org/wiki/xacro">
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
     <!-- Specify UMA brand colors for Gazebo -->
     <!-- Gazebo doesn't parse URDF colors, so we need to define them here again -->

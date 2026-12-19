@@ -33,7 +33,7 @@
         </collision>
         <xacro:inertial_box mass="${base_mass}" x="${base_width}" y="${base_width}"
             z="${base_length}">
-            <origin xyz="${base_width/2} ${base_width/2} ${base_length/2}" rpy="0 ${pi/2} 0" />
+            <origin xyz="0 0 0" rpy="0 0 0" />
         </xacro:inertial_box>
     </link>
 
@@ -65,7 +65,7 @@
         </collision>
         <xacro:inertial_box mass="${link1_mass}" x="${link_1_length}" y="${link_1_width}"
             z="${link_1_width}">
-            <origin xyz="${link_1_length/2} 0 0" rpy="0 ${pi/2} 0" />
+            <origin xyz="0 0 ${link_1_length/2}" rpy="0 ${pi/2} 0" />
         </xacro:inertial_box>
     </link>
 
@@ -80,7 +80,7 @@
         <parent link="link_1" />
         <child link="link_2" />
         <limit velocity="${joint_2_velocity}" effort="${joint_2_effort}" />
-        <dynamics damping="${joint_1_damping}"/>
+        <dynamics damping="${joint_2_damping}"/>
     </joint>
 
     <!-- link_2 describes the link_2 of the arm -->
@@ -100,7 +100,7 @@
         </collision>
         <xacro:inertial_box mass="${link2_mass}" x="${link_2_length}" y="${link_2_width}"
             z="${link_2_width}">
-            <origin xyz="${link_2_length/2} 0 0" rpy="0 ${pi/2} 0" />
+            <origin xyz="0 0 ${link_2_length/2}" rpy="0 ${pi/2} 0" />
         </xacro:inertial_box>
     </link>
 
