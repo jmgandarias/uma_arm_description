@@ -49,7 +49,9 @@ def generate_launch_description():
     
     # Use xacro to process the file
     xacro_file = os.path.join(get_package_share_directory(pkg_name),file_subpath)
-    robot_description_raw = xacro.process_file(xacro_file).toxml()
+    robot_description_raw = xacro.process_file(
+        xacro_file, mappings={'use_gazebo': 'true'}
+    ).toxml()
 
     # Configure the node
     node_robot_state_publisher = Node(
@@ -98,7 +100,6 @@ def generate_launch_description():
             'libgazebo_ros_init.so',
             '-s',
             'libgazebo_ros_factory.so',
-            'myworld.world',
         ],
         # cwd=[launch_dir],
         output='screen',
@@ -172,13 +173,15 @@ def generate_launch_description():
         )
     )
     
+    # With Gazebo, the gazebo_ros2_control plugin hosts the controller_manager
+    # (parameters from config/controllers.yaml), so no standalone
+    # ros2_control_node is launched. A single robot_state_publisher is used.
     nodes = [
         node_robot_state_publisher,
         start_gazebo_server_cmd,
         start_gazebo_client_cmd,
         spawn_entity,
-        robot_state_pub_node,
-        control_node,
+        joint_state_broadcaster_spawner,
         robot_controller_spawner,
         delay_rviz_after_joint_state_broadcaster_spawner
     ]

@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="uma_arm">
 
+    <!-- true: Gazebo physics through gazebo_ros2_control; false: mock hardware -->
+    <xacro:arg name="use_gazebo" default="true" />
+
     <!-- Include robot_core.xacro -->
     <xacro:include filename="robot_core.xacro" />
 
